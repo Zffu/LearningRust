@@ -13,17 +13,27 @@ struct game_score {
 fn main() {
     println!("Guess da number!");
 
-    game_turn();
+    let mut score = game_score {
+        won_games: 0,
+        lost_games: 0,
+        lowest_guesses: 10^5,
+    };
+
+    game_turn(&mut score);
 }
 
-fn game_turn() {
-    println!("Start of a new round!");
+fn game_turn(game_inst: &mut game_score) {
+    println!("Start of the round ");
 
     let number_to_guess: i32 = rand::thread_rng().gen_range(1..=100);
 
     let mut input: String = String::new();
 
+    let mut guesses: i32 = 0;
+
     loop {
+        guesses += 1;
+
         println!("Enter your number");
 
         input.clear();
@@ -42,9 +52,18 @@ fn game_turn() {
         match guess.cmp(&number_to_guess) {
             Ordering::Less => println!("Given number is lower!"),
             Ordering::Equal => {
+
+                game_inst.won_games += 1;
+
+                if game_inst.lowest_guesses > guesses {
+                    game_inst.lowest_guesses = guesses;
+
+                    println!("You have beaten your record! You found the number in {guesses} guesses!");
+                }
+
                 println!("You found number! Restarting a new round!");
                 
-                game_turn();
+                game_turn(game_inst);
                 return;
             },
             Ordering::Greater => println!("Given number is greater!")
