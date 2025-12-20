@@ -12,22 +12,44 @@ struct game_score {
     lowest_guesses: i32
 }
 
+impl game_score {
+    fn get_total_games(&self) -> i32 {
+        self.won_games + self.lost_games
+    }
+
+    fn print_stats(&self) {
+        println!("-------------------------");
+        println!("Won games: {}", self.won_games);
+        println!("Lost games: {}", self.lost_games);
+        println!("Total games: {}", self.get_total_games());
+
+        if self.lowest_guesses > 0 {
+            println!("Lowest guesses to find a number: {}", self.lowest_guesses);
+        } 
+
+        println!("-------------------------");
+    }
+}
+
 fn main() {
     println!("Guess da number!");
 
     let mut score = game_score {
         won_games: 0,
         lost_games: 0,
-        lowest_guesses: 10^5,
+        lowest_guesses: -1,
     };
 
     loop {
+
+        score.print_stats();
+
         game_turn(&mut score);
     }
 }
 
 fn game_turn(game_inst: &mut game_score) {
-    println!("Start of the round ");
+    println!("Start of the round {}", game_inst.get_total_games() + 1);
 
     let number_to_guess: i32 = rand::thread_rng().gen_range(1..=100);
 
@@ -66,7 +88,7 @@ fn game_turn(game_inst: &mut game_score) {
 
                 game_inst.won_games += 1;
 
-                if game_inst.lowest_guesses > guesses {
+                if game_inst.lowest_guesses == -1 || game_inst.lowest_guesses > guesses {
                     game_inst.lowest_guesses = guesses;
 
                     println!("You have beaten your record! You found the number in {guesses} guesses!");
