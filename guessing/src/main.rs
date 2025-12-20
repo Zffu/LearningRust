@@ -1,5 +1,7 @@
-use std::{cmp::Ordering, io::{self, Read}};
+use std::{char::MAX, cmp::Ordering, io::{self, Read}};
 use rand::Rng;
+
+const MAX_GUESSES: i32 = 10;
 
 /**
  * Game score
@@ -33,6 +35,14 @@ fn game_turn(game_inst: &mut game_score) {
 
     loop {
         guesses += 1;
+
+        if guesses >= MAX_GUESSES {
+            println!("Round lost! You took 10 or more guesses to find the number! The number was {number_to_guess}");
+
+            game_inst.lost_games += 1;
+            game_turn(game_inst);
+            return;
+        }
 
         println!("Enter your number");
 
