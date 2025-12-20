@@ -1,6 +1,15 @@
 use std::{cmp::Ordering, io::{self, Read}};
 use rand::Rng;
 
+/**
+ * Game score
+ */
+struct game_score {
+    won_games: i32,
+    lost_games: i32,
+    lowest_guesses: i32
+}
+
 fn main() {
     println!("Guess da number!");
 
@@ -23,8 +32,10 @@ fn game_turn() {
             .read_line(&mut input)
             .expect("Couldn't read your input somehow!");
 
-        let guess: i32 = input.trim().parse()
-            .expect("Couldn't parse your input as a number!");
+        let guess: i32 = match input.trim().parse() {
+            Ok(num) => num,
+            Err(_) => continue,
+        };
 
         println!("You guessed {guess}");
 
