@@ -21,7 +21,9 @@ fn main() {
         lowest_guesses: 10^5,
     };
 
-    game_turn(&mut score);
+    loop {
+        game_turn(&mut score);
+    }
 }
 
 fn game_turn(game_inst: &mut game_score) {
@@ -40,7 +42,6 @@ fn game_turn(game_inst: &mut game_score) {
             println!("Round lost! You took 10 or more guesses to find the number! The number was {number_to_guess}");
 
             game_inst.lost_games += 1;
-            game_turn(game_inst);
             return;
         }
 
@@ -73,7 +74,6 @@ fn game_turn(game_inst: &mut game_score) {
 
                 println!("You found number! Restarting a new round!");
                 
-                game_turn(game_inst);
                 return;
             },
             Ordering::Greater => println!("Given number is greater!")
